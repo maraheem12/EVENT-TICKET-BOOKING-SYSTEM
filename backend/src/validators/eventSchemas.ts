@@ -13,6 +13,7 @@ export const createEventSchema = z.object({
 export const updateEventSchema = createEventSchema.partial();
 
 export const searchQuerySchema = z.object({
+  q: z.string().trim().optional(),
   name: z.string().trim().optional(),
   venue: z.string().trim().optional(),
   category: z.string().trim().optional(),

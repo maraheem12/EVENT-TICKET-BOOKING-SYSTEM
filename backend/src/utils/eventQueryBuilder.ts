@@ -4,6 +4,12 @@ import { EventSearchFilters } from '../validators/eventSchemas';
 export function buildEventSearchWhere(filters: EventSearchFilters): Prisma.EventWhereInput {
   const where: Prisma.EventWhereInput = {};
 
+  if (filters.q) {
+    where.OR = [
+      { name: { contains: filters.q } },
+      { venue: { contains: filters.q } }
+    ];
+  }
   if (filters.name) {
     where.name = { contains: filters.name };
   }

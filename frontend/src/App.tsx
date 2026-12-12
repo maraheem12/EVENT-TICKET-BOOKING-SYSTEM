@@ -2,6 +2,9 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { Navbar } from './components/Navbar';
 import { ProtectedRoute } from './components/ProtectedRoute';
+import { LoginPage } from './pages/LoginPage';
+import { RegisterPage } from './pages/RegisterPage';
+import { EventsPage } from './pages/EventsPage';
 
 function PlaceholderPage({ title }: { title: string }) {
   return (
@@ -18,13 +21,13 @@ export default function App() {
         <div className="min-h-screen bg-white text-[#0F172A]">
           <Navbar />
           <Routes>
-            <Route path="/login" element={<PlaceholderPage title="Login" />} />
-            <Route path="/register" element={<PlaceholderPage title="Register" />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
             <Route
               path="/events"
               element={
                 <ProtectedRoute>
-                  <PlaceholderPage title="Events" />
+                  <EventsPage />
                 </ProtectedRoute>
               }
             />
@@ -51,4 +54,3 @@ export default function App() {
     </AuthProvider>
   );
 }
-
