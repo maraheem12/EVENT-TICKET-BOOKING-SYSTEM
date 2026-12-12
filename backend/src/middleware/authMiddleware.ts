@@ -1,13 +1,14 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 import { AuthenticatedUser } from '../types/express';
+import { ForbiddenError, UnauthorizedError } from '../utils/errors';
 
 const getJwtSecret = () => process.env.JWT_SECRET || 'local-dev-jwt-secret-change-in-prod';
 
-export function authenticate(req: Request, res: Response, next: NextFunction) {
+export function authenticate(req: Request, _res: Response, next: NextFunction) {
   const authHeader = req.headers.authorization;
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
-    res.status(401).json({ error: 'Authentication required' });
+    next(new UnauthorizedError('Authentication required'));
     return;
   }
 
@@ -21,13 +22,13 @@ export function authenticate(req: Request, res: Response, next: NextFunction) {
     };
     next();
   } catch {
-    res.status(401).json({ error: 'Invalid or expired token' });
+    next(new UnauthorizedError('Invalid or expired token'));
   }
 }
 
-export function requireAdmin(req: Request, res: Response, next: NextFunction) {
+export function requireAdmin(req: Request, _res: Response, next: NextFunction) {
   if (!req.user || req.user.role !== 'ADMIN') {
-    res.status(403).json({ error: 'Admin access required' });
+    next(new ForbiddenError('Admin access required'));
     return;
   }
   next();
