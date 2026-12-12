@@ -7,6 +7,7 @@ import {
   INITIAL_FILTERS,
   SearchFilterBar
 } from '../components/SearchFilterBar';
+import { BookingModal } from '../components/BookingModal';
 
 export function EventsPage() {
   const [events, setEvents] = useState<EventItem[]>([]);
@@ -171,20 +172,17 @@ export function EventsPage() {
       )}
 
       {selectedEvent && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
-          <div className="bg-white border border-[#E2E8F0] rounded-xl p-6 max-w-md w-full">
-            <p className="text-sm text-[#475569]">
-              Selected: <strong>{selectedEvent.name}</strong>
-            </p>
-            <button
-              type="button"
-              onClick={() => setSelectedEvent(null)}
-              className="mt-4 px-3 py-1.5 text-xs border border-[#E2E8F0] rounded-md"
-            >
-              Close
-            </button>
-          </div>
-        </div>
+        <BookingModal
+          event={selectedEvent}
+          onClose={() => setSelectedEvent(null)}
+          onBooked={(updatedSeats) => {
+            setEvents((prev) =>
+              prev.map((ev) =>
+                ev.id === selectedEvent.id ? { ...ev, seatsAvailable: updatedSeats } : ev
+              )
+            );
+          }}
+        />
       )}
     </main>
   );

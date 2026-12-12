@@ -5,6 +5,7 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { EventsPage } from './pages/EventsPage';
+import { MyBookingsPage } from './pages/MyBookingsPage';
 
 function PlaceholderPage({ title }: { title: string }) {
   return (
@@ -35,7 +36,7 @@ export default function App() {
               path="/bookings"
               element={
                 <ProtectedRoute>
-                  <PlaceholderPage title="My Bookings" />
+                  <MyBookingsPage />
                 </ProtectedRoute>
               }
             />
