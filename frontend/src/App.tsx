@@ -6,14 +6,7 @@ import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { EventsPage } from './pages/EventsPage';
 import { MyBookingsPage } from './pages/MyBookingsPage';
-
-function PlaceholderPage({ title }: { title: string }) {
-  return (
-    <main className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-      <h1 className="text-2xl font-semibold text-[#0F172A]">{title}</h1>
-    </main>
-  );
-}
+import { AdminPage } from './pages/AdminPage';
 
 export default function App() {
   return (
@@ -44,7 +37,7 @@ export default function App() {
               path="/admin"
               element={
                 <ProtectedRoute adminOnly>
-                  <PlaceholderPage title="Admin" />
+                  <AdminPage />
                 </ProtectedRoute>
               }
             />
