@@ -237,3 +237,4 @@ export function AdminEventModal({ event, onClose, onSaved }: AdminEventModalProp
     </div>
   );
 }
+

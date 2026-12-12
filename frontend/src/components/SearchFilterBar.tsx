@@ -145,3 +145,4 @@ export function SearchFilterBar({ filters, onChange, onClear }: SearchFilterBarP
     </section>
   );
 }
+

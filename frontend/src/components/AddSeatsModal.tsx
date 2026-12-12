@@ -108,3 +108,4 @@ export function AddSeatsModal({ event, onClose, onAdded }: AddSeatsModalProps) {
     </div>
   );
 }
+

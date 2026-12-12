@@ -164,3 +164,4 @@ export function BookingModal({ event, onClose, onBooked }: BookingModalProps) {
     </div>
   );
 }
+
