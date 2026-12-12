@@ -25,3 +25,4 @@ export const searchQuerySchema = z.object({
 export type CreateEventInput = z.infer<typeof createEventSchema>;
 export type UpdateEventInput = z.infer<typeof updateEventSchema>;
 export type EventSearchFilters = z.infer<typeof searchQuerySchema>;
+

@@ -3,6 +3,10 @@ import { bookingRepository } from '../repositories/bookingRepository';
 import { eventRepository } from '../repositories/eventRepository';
 import { BadRequestError, ForbiddenError, NotFoundError } from '../utils/errors';
 
+function calculateTotalPrice(ticketPrice: number, tickets: number): number {
+  return Number((ticketPrice * tickets).toFixed(2));
+}
+
 export const bookingService = {
   async bookTickets(userId: string, eventId: string, tickets: number) {
     return prisma.$transaction(async (tx) => {
@@ -14,6 +18,12 @@ export const bookingService = {
       const now = new Date();
       if (event.dateTime <= now) {
         throw new BadRequestError('Cannot book tickets for an event that has already started');
+      }
+
+      if (event.seatsAvailable < tickets) {
+        throw new BadRequestError(
+          `Only ${event.seatsAvailable} seat(s) remaining for "${event.name}"`
+        );
       }
 
       const updated = await tx.event.updateMany({
@@ -28,16 +38,15 @@ export const bookingService = {
       });
 
       if (updated.count === 0) {
-        throw new BadRequestError('Not enough seats available for this booking');
+        throw new BadRequestError('Seats are no longer available for this booking');
       }
 
-      const totalPrice = Number((event.ticketPrice * tickets).toFixed(2));
       return tx.booking.create({
         data: {
           userId,
           eventId,
           tickets,
-          totalPrice,
+          totalPrice: calculateTotalPrice(event.ticketPrice, tickets),
           status: 'CONFIRMED'
         },
         include: { event: true }

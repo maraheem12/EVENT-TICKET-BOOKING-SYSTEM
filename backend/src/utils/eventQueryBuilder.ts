@@ -36,3 +36,4 @@ export function buildEventSearchWhere(filters: EventSearchFilters): Prisma.Event
 
   return where;
 }
+

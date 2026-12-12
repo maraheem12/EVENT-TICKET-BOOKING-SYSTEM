@@ -10,3 +10,4 @@ router.get('/me', bookingController.myBookings);
 router.post('/:id/cancel', bookingController.cancel);
 
 export default router;
+
